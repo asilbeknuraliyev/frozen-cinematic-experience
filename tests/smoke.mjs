@@ -17,7 +17,7 @@ try {
       reducedMotion: "reduce",
     });
     page.on("console", (m) => {
-      if (m.type() === "error") errors.push(m.text());
+      if (m.type() === "error") errors.push(m.location().url + " " + m.text());
     });
     page.on("pageerror", (err) => errors.push(err.message));
     page.on("response", (r) => {
@@ -61,6 +61,7 @@ try {
           await page.waitForSelector("#chapter3");
           break;
         case "soundtrack/":
+          await page.waitForLoadState("networkidle");
           await page.context().setOffline(true);
           await click(".controls button", 1);
           await page.waitForFunction(
